@@ -1,0 +1,17 @@
+language: en-US
+reviews:
+  profile: assertive
+  request_changes_workflow: true
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "backend/app/services/**"
+      instructions: "Verify SOLID principles, transaction boundaries, Decimal usage, UTC timestamps, and absence of HTTP/FastAPI coupling."
+    - path: "backend/app/repositories/**"
+      instructions: "Verify SQLAlchemy 2.0 queries, SELECT ... FOR UPDATE lock ordering, and no business rule leakage."
+    - path: "backend/app/routers/**"
+      instructions: "Verify thin controllers, Pydantic schemas, dependency injection, and RBAC dependencies."
+    - path: "frontend/src/**"
+      instructions: "Verify TypeScript strictness, Zod validation, TanStack Query cache invalidation, accessible semantics, and absence of hardcoded API URLs or secrets."

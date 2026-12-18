@@ -1,0 +1,66 @@
+# EVENTRA Persistent Progress Log
+
+## [2026-12-12] - Phase 11 - Frontend Design and Engineering Review (IN PROGRESS)
+- Implemented: EVENTRA Orbit hero with lazy WebGL/static fallback, editorial discovery page, responsive API-backed search filters, mobile filter dialog, accessible modal focus management, server-side booking-period filters, public auth hardening, dependency updates, and documentation changes.
+- Verification: Backend non-Postgres suite 87 passed / 4 deselected; frontend Vitest 36 passed across 8 files; Playwright 6 passed; Ruff, mypy, pip check, pip-audit, ESLint, TypeScript, Prettier, full npm audit, build, and diff whitespace checks passed.
+- Remaining: PostgreSQL-only tests are blocked because localhost:5432 is unavailable; approved Contact/Terms/Privacy content is absent; desktop lazy 3D chunk triggers Vite's size warning (~906 kB / 249 kB gzip); `.git` is read-only so the required commit sequence/trailers cannot be recorded. Phase intentionally remains open pending review and approval.
+
+## [2026-12-11 15:31] - Phase: ARCHITECT & PLAN - Specification Initialization
+- Completed: Initialized GSD/Roo/Ralph/CodeRabbit planning scaffold and began authoring the 7 engineering specification documents in `docs/`.
+- Architectural Notes: Chose modular monolith (`auth`, `events`, `bookings`), PostgreSQL pessimistic row locking (`SELECT ... FOR UPDATE`) with `CHECK` constraints, `Decimal` (`NUMERIC(10, 2)`) money handling, and UTC `TIMESTAMPTZ` everywhere.
+- Gotchas & Learnings: No application code is permitted during this specification phase.
+
+## [2026-12-11 15:38] - Story: STORY-000 - Produce complete engineering specification suite in docs/
+- Completed: Authored all 7 specification files in `docs/` (`PROJECT_SPECIFICATION.md`, `SYSTEM_ARCHITECTURE.md`, `API_SPECIFICATION.md`, `DATABASE_DESIGN.md`, `BUSINESS_RULES.md`, `TESTING_STRATEGY.md`, `IMPLEMENTATION_ROADMAP.md`) covering all 20 specification items and 1:1 traceability for `FR-01`..`FR-20`.
+- Architectural Notes: Enforced canonical global lock ordering (`events` -> `bookings`) to eliminate deadlocks between booking and cancellation transactions; chose `pwdlib[argon2]` over legacy `passlib` for Python 3.12+ compatibility; chose `ON DELETE RESTRICT` for events with booking history (`409 Conflict`).
+- Gotchas & Learnings: Verified zero application source files exist yet per user instruction.
+
+## [2026-12-11 15:46] - Phase 1 - Repository & Development Infrastructure
+- Completed: Configured Python 3.12 backend (FastAPI, SQLAlchemy 2, Alembic, Pydantic Settings, psycopg3, Pytest, HTTPX, Ruff, Mypy) with GET /api/health and GET /api/ready; configured React + TypeScript + Vite + Tailwind CSS + React Router + TanStack Query + ESLint + Prettier + Vitest frontend with ErrorBoundary and LoadingState; added Dockerfiles, docker-compose.yml, .github/workflows/ci.yml, .env.example, .gitignore, and README.md.
+- Architectural Notes: Followed TDD RED -> GREEN sequence for backend health/readiness endpoints; aligned docs/ paths with backend/app/api/ and backend/migrations/.
+- Gotchas & Learnings: Installed @types/node and added src/vite-env.d.ts for strict TypeScript build; Docker Desktop and PostgreSQL daemon are not installed on this Windows host, so live container startup and live PostgreSQL connectivity could not be executed locally.
+
+## [2026-12-11 15:52] - Phase 2 - Database & Domain Architecture
+- Completed: Implemented SQLAlchemy 2.0 models (`User`, `Event`, `Booking`, `AuditLog`, `RefreshTokenSession`), enums (`UserRole` CUSTOMER/ADMIN, `BookingStatus` CONFIRMED/CANCELLED), explicit constraint `NAMING_CONVENTION`, `transaction_scope`, Argon2id password helper, dev-only idempotent `app.seed`, and Alembic initial migration (`0001_initial_schema.py`).
+- Architectural Notes: Used `ON DELETE RESTRICT` on `bookings.user_id` and `bookings.event_id` to preserve booking history, `JSONB` for `audit_logs.metadata`, and PostgreSQL-only integration fixtures (no SQLite substitution).
+- Gotchas & Learnings: `alembic upgrade head --sql` verified valid PostgreSQL DDL output (`reports/initial_migration_ddl.sql`), and all unit/health tests passed (13/13), while live `alembic upgrade head` and PostgreSQL integration tests failed with `Connection refused` on port 5432 because PostgreSQL is not running on this host.
+
+## [2026-12-11 16:00] - Phase 3 - Authentication & Authorization
+- Completed: Implemented Argon2id + PyJWT security primitives, SHA-256 hashed RefreshTokenSession rotation & reuse-detection, SlidingWindowRateLimiter, unified DomainError/validation exception handlers, User/RefreshToken/AuditLog repositories, AuthService, get_current_user & require_admin RBAC dependencies, and /api/auth/{register,login,refresh,logout,me} endpoints.
+- Architectural Notes: Used Protocol-based repositories for DIP so full FastAPI auth stack tests run cleanly without SQLite hacks, while enforcing extra="forbid" on RegisterRequest to reject public role assignment.
+- Gotchas & Learnings: Fixed unit test production-seed check to supply a >=32-byte JWT_SECRET_KEY so Settings production validator passes and seed_database's production guard is exercised directly.
+
+## [2026-12-11 16:08] - Phase 4 - Event Management Backend
+- Completed: Implemented BadRequestError (400), PaginatedResponse, Event schemas (UTC normalization, Decimal quantization, search range validation), SqlAlchemyEventRepository & SqlAlchemyBookingRepository, EventService, and /api/events/{,search,{id},add-seats} endpoints with full auth & Admin RBAC enforcement.
+- Architectural Notes: Used exclude_unset=True on PUT /api/events/{id} so omitted fields are never overwritten, deterministic (sort_col, Event.id) tie-breaking for stable pagination, and ON DELETE RESTRICT + EVENT_HAS_BOOKINGS (409) to preserve historical bookings.
+- Gotchas & Learnings: Registered /api/events/search before /{event_id} so route matching never mistakes "search" for a UUID. Live PostgreSQL integration suite remains blocked on port 5432 locally.
+
+## [2026-12-11 16:18] - Phase 5 - Booking Engine & Concurrency Control
+- Completed: Added Booking.idempotency_key + migration 0002, BookEventRequest (StrictInt rejecting bool/float/<=0), SqlAlchemyBookingRepository (FOR UPDATE + joinedload), BookingService (atomic booking, price snapshot, idempotency replay/conflict, canonical events->bookings cancellation lock order, seat restoration), /api/events/{id}/book, /api/bookings/{id}/cancel, /api/bookings/me, and synchronized Barrier PostgreSQL concurrency tests.
+- Architectural Notes: Added SET LOCAL lock_timeout = '3000ms' on PostgreSQL row locks; scoped Idempotency-Key uniquely per (user_id, event_id, idempotency_key) with ticket-count mismatch detection.
+- Gotchas & Learnings: Pydantic v2 non-strict int coerces True/2.0 unless StrictInt + pre-validator are used. Live PostgreSQL concurrency tests await a running PostgreSQL 16 server on port 5432.
+
+## [2026-12-11 16:13] - Phase 6 - Frontend Foundation & Design System
+- Completed: Installed framer-motion, react-hook-form, zod, @hookform/resolvers, and @testing-library/user-event; authored centralized design tokens (`src/styles/tokens.ts`), Tailwind dark theme (`Space Grotesk` + `Inter`), `apiRequest`/`ApiClientError` + typed API contracts, `ToastProvider`/`useToast`, `MotionConfig reducedMotion="user"`, and all 20+ reusable accessible UI components, layouts (`PublicLayout`, `AdminLayout`), and `/design-system` page.
+- Architectural Notes: Separated `toastContext.ts` from `ToastProvider.tsx` to preserve Vite Fast Refresh compatibility with zero ESLint warnings.
+- Gotchas & Learnings: AnimatePresence exit animations require `waitFor` assertions when testing toast dismissal in Vitest/RTL.
+
+## [2026-12-11 16:28] - Phase 7 - Customer-Facing Frontend
+- Completed: Added HttpOnly SameSite=Lax refresh cookie support to backend /api/auth/{login,refresh,logout}; implemented AuthProvider (strictly in-memory JWT access token + silent cookie refresh), single-flight 401 refresh retry in apiClient, Zod form validation, TanStack Query hooks, and all 9 customer pages (Discover, Explore Events, Event Details, Login, Register, Booking Confirmation, My Bookings, Ticket Wallet, Account).
+- Architectural Notes: Ticket Wallet SVG pass matrix encodes only the public booking_reference string (never JWTs or PII); Discover & Explore respect Phase 4's authenticated /api/events requirement without fake hardcoded events.
+- Gotchas & Learnings: Verified zero tokens written to localStorage or sessionStorage in CustomerJourneys.test.tsx.
+
+## [2026-12-11 16:35] - Phase 8 - EVENTRA Admin Studio
+- Completed: Implemented backend `GET /api/admin/analytics`, `GET /api/admin/bookings`, and `GET /api/admin/activity` guarded by `require_admin`; implemented frontend `AdminRoute`, `AdminLayout`, `AdminDashboardPage`, `AdminEventsPage`, `AdminCreateEventPage`, `AdminEditEventPage`, `AdminBookingsPage`, `AdminAnalyticsPage`, `AdminActivityPage`, `UnauthorizedPage`, `EventForm`, `AddSeatsModal`, `BookingTrendsChart`, Zod admin validation, TanStack Query admin hooks, and Vitest integration suite (`AdminStudio.test.tsx`).
+- Architectural Notes: Backend computes all KPIs, daily booking velocity, and top events via real database repository aggregations; frontend maps backend domain conflicts (`EVENT_CODE_ALREADY_EXISTS`, `INVALID_SEAT_REDUCTION`, `INVALID_EVENT_DATES`, `EVENT_HAS_BOOKINGS`) directly to accessible inline errors and toasts without mocking analytics data.
+- Gotchas & Learnings: Zod v4 numeric schema validation requires `{ error: ... }` instead of `{ invalid_type_error: ... }`; testing activity status badges required scoping queries to the `<table>` because filter `<option>` elements share exact action text.
+
+## [2026-12-11 17:15] - Phase 9 - Complete Testing & Quality Engineering
+- Completed: Added `backend/tests/unit/test_service_edge_cases_and_concurrency.py`, configured `@vitest/coverage-v8`, added `DiscoverPage` guest/member/retry tests, fixed two real full-stack issues surfaced by Playwright (`authService.refresh` single-flight deduplication under React StrictMode and `isInitializing` guards in `EventDetailsPage` and `ExploreEventsPage`), implemented `backend/tests/e2e_server.py` + `frontend/playwright.config.ts` + `frontend/e2e/eventra.spec.ts` covering all 16 E2E scenarios + concurrent final-seat browser booking, captured 6 verification screenshots, and generated `reports/{backend-test-report,frontend-test-report,e2e-test-report,coverage-summary}.md`.
+- Architectural Notes: Kept `backend/app/` 100% PostgreSQL-only while enabling `e2e_server.py` to switch cleanly via `EVENTRA_E2E_USE_POSTGRES=1` or use RLock-synchronized Protocol repositories locally when port 5432 is unavailable; strictly audited Git history to honestly distinguish backend RED->GREEN TDD commits from combined frontend commits.
+- Gotchas & Learnings: Playwright revealed (1) React StrictMode overlapping `/api/auth/refresh` rotation calls revoking sessions unless deduplicated in `authService.ts`, (2) `e2e_server.py` requiring `get_settings` and `get_auth_rate_limiter` dependency overrides, and (3) `npm audit --omit=dev` confirming 0 production vulnerabilities vs 10 dev-only transitive advisories.
+
+## [2026-12-11 20:05] - Phase 10 - Security, Performance & Production Hardening
+- Completed: Added `SecurityHeadersMiddleware` (`nosniff`, `DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control: no-store` on sensitive routes, production HSTS), production OpenAPI lockdown & CORS allowlist/wildcard guard, `_verify_cookie_csrf_origin` protection on `/api/auth/{refresh,logout}`, Alembic migration `0003_add_perf_indexes` (`ix_bookings_booked_at`, `ix_audit_logs_action`), `BookingConfirmationPage` redundant-fetch elimination, `keepPreviousData` query caching, async/lazy image attributes, non-root `nginxinc/nginx-unprivileged:1.27-alpine` + CSP/gzip/cache headers, `docker-compose.prod.yml`, enhanced CI pipeline (`pip check`, `pip-audit`, `npm audit --omit=dev`, secret guards, PostgreSQL Playwright E2E job), and `docs/{SECURITY_REVIEW,PERFORMANCE_REVIEW,PRODUCTION_READINESS}.md`.
+- Architectural Notes: Used TDD RED -> GREEN sequence (`test_security_hardening.py`) for security headers, CSRF origin rejection, and production config guards; preserved development quick-start defaults in `docker-compose.yml` while isolating fail-closed production requirements into `docker-compose.prod.yml`.
+- Gotchas & Learnings: Playwright re-verification caught `_verify_cookie_csrf_origin` blocking Vite dev proxy `Origin: http://127.0.0.1:5173` when `Host` was rewritten by `changeOrigin: true`; resolved cleanly by supporting `X-Forwarded-Host` and adding `127.0.0.1:{5173,3000}` to dev CORS defaults, after which all 79 non-PG backend tests and all 16 Playwright E2E scenarios passed.

@@ -1,0 +1,917 @@
+.arena {
+  --line: #ffffff24;
+  --pink: #ff398c;
+  background: #080912;
+  color: white;
+  font:
+    500 14px Inter,
+    system-ui,
+    sans-serif;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.arena
+  :where(
+    header,
+    nav,
+    ol,
+    li,
+    a,
+    button,
+    footer,
+    p,
+    label,
+    .total,
+    .instruction,
+    .tiers,
+    .concert div,
+    .concert span,
+    small
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.arena header {
+  justify-content: space-between;
+  padding: 0 4%;
+  height: 76px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+.arena .brand {
+  font:
+    italic 900 24px Arial,
+    sans-serif;
+  letter-spacing: -1px;
+  transform: scaleX(1.06);
+  transform-origin: left;
+}
+.brand svg,
+.instruction svg,
+.arena small,
+.concert svg {
+  color: var(--pink);
+}
+.arena ol {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #93929f;
+  gap: 0;
+}
+.arena li + li:before {
+  content: "";
+  width: clamp(22px, 4vw, 75px);
+  height: 1px;
+  background: #ffffff38;
+  margin: 0 12px 0 21px;
+}
+.arena li.active {
+  color: white;
+}
+.arena li b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #21212c;
+  font-size: 13px;
+}
+.arena .active b,
+.arena .action {
+  background: linear-gradient(115deg, #ff4285, #d62499);
+  box-shadow: 0 0 24px #ff278437;
+}
+.arena nav {
+  gap: 24px;
+}
+.arena nav a:last-child,
+.arena .tools button,
+.arena .sight button {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 10px 16px;
+  background: #ffffff0a;
+}
+.arena a:hover,
+.arena .back:hover {
+  color: #ff83b8;
+}
+.arena main {
+  flex: 1;
+  display: flex;
+  position: relative;
+}
+.overview,
+.process {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 490px;
+}
+.panorama,
+.overview:after {
+  position: absolute;
+  inset: 0;
+  background: url(/eclipse.webp) center/100% max(100%, 54vw);
+  transition: transform 0.5s;
+}
+.overview:after {
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #070812c9,
+      transparent 36%,
+      transparent 74%,
+      #080912
+    ),
+    radial-gradient(ellipse 49% 40% at 0 0, #050610ed, transparent);
+}
+.arena .concert {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  z-index: 1;
+}
+.arena small {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 2px;
+  color: #ff69aa;
+}
+.arena small svg {
+  font-size: 16px;
+}
+.arena h1 {
+  font-size: clamp(34px, 3.55vw, 66px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  margin: 9px 0 15px;
+  text-shadow: 0 2px 14px #09051860;
+}
+.arena .concert div {
+  gap: 20px;
+  text-shadow: 0 2px 4px black;
+}
+.arena .concert span {
+  gap: 6px;
+}
+.concert span svg {
+  font-size: 18px;
+  color: #ff72af;
+}
+.arena .tools {
+  position: absolute;
+  right: 4%;
+  top: 5%;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.arena .tools button,
+.arena .sight button {
+  background: #0b0a19bf;
+  font-size: 20px;
+  padding: 11px;
+  border-radius: 13px;
+}
+.arena button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.arena button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.arena .pin {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  border-radius: 50px;
+  background: #090819e8;
+  border: 1px solid var(--tone);
+  padding: 12px 14px 12px 17px;
+  font-weight: 700;
+  box-shadow:
+    0 4px 22px #000a,
+    0 0 16px color-mix(in srgb, var(--tone) 45%, transparent);
+  transition:
+    opacity 0.3s,
+    background 0.3s;
+}
+.arena i,
+.arena .pin:after {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 11px var(--tone);
+}
+.arena .pin:before,
+.arena .pin:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.arena .pin:before {
+  width: 1px;
+  height: 23px;
+  background: var(--tone);
+}
+.arena .pin:after {
+  margin-top: 21px;
+  width: 8px;
+  height: 8px;
+  outline: 4px solid color-mix(in srgb, var(--tone) 35%, transparent);
+}
+.arena .pin.dim {
+  opacity: 0.24;
+}
+.arena .pin:hover,
+.arena .tools button:enabled:hover,
+.arena .sight button:enabled:hover {
+  background: #242036;
+  opacity: 1;
+  scale: 1.05;
+}
+.arena footer {
+  width: 94%;
+  max-width: 1260px;
+  margin: 0 auto 3vh;
+  position: relative;
+  background: #12131ef5;
+  border: 1px solid var(--line);
+  padding: 18px 22px;
+  border-radius: 22px;
+  gap: 3%;
+}
+.arena .instruction {
+  font-size: 19px;
+  font-weight: 700;
+  gap: 15px;
+  letter-spacing: -0.5px;
+}
+.instruction span,
+.tiers strong {
+  display: block;
+  font-size: 13px;
+  margin-top: 5px;
+  color: #b4b5c4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.arena .tiers {
+  flex: 1;
+  gap: 12px;
+}
+.arena .tiers button,
+.arena label {
+  border: 1px solid var(--line);
+  background: #ffffff05;
+  border-radius: 14px;
+  flex: 1;
+  padding: 13px 1.5%;
+  text-align: left;
+  gap: 13px;
+  font-weight: 600;
+}
+.arena .tiers svg {
+  color: var(--tone);
+  font-size: 29px;
+}
+.arena .tiers button:hover,
+.arena button[aria-pressed="true"],
+.arena label:has(:checked) {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.arena.expanded :is(header, footer, .concert) {
+  display: none;
+}
+.process {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(#08061480, #080614c9),
+    url(/eclipse.webp) center/cover;
+  padding: 28px 12px;
+}
+.arena article {
+  width: min(100%, 640px);
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 24px;
+  background: #0e0e1bf5;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 100px #02010b80;
+  text-align: center;
+}
+.arena article small,
+.arena p,
+.arena .action {
+  justify-content: center;
+}
+.arena article h1 {
+  font-size: 30px;
+}
+.arena p,
+.arena .back,
+.arena legend {
+  color: #c4c3d2;
+  font-size: 14px;
+  margin: 0 auto 18px;
+}
+.arena .back {
+  margin-left: 0;
+}
+.stage {
+  margin: 30px auto 16px;
+  width: 85%;
+  border-top: 3px solid var(--tone);
+  border-radius: 50%;
+  padding: 12px;
+  letter-spacing: 4px;
+  font-size: 11px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--tone) 20%, transparent),
+    transparent
+  );
+}
+.rows {
+  margin-bottom: 20px;
+}
+.rows > div {
+  display: grid;
+  grid-template-columns: 16px repeat(10, 1fr);
+  align-items: center;
+  color: #aaa9bb;
+  font-size: 12px;
+  margin: 5px auto;
+  width: 94%;
+}
+.rows button {
+  position: relative;
+  justify-content: center;
+  color: var(--tone);
+  font-size: clamp(23px, 6.8vw, 36px);
+}
+.rows button span {
+  position: absolute;
+  font-size: 10px;
+  top: 25%;
+  color: #080818;
+  font-weight: bold;
+}
+.rows button:disabled,
+.arena .sold {
+  --tone: #75758c;
+  color: #75758c;
+}
+.rows button:enabled:hover {
+  color: white;
+  transform: translateY(-3px);
+}
+.arena .sold {
+  margin-left: 24px;
+}
+.arena label {
+  padding: 16px;
+  margin: 10px auto;
+  cursor: pointer;
+}
+.arena input {
+  margin-left: auto;
+  accent-color: var(--pink);
+}
+.arena .total {
+  justify-content: space-between;
+  font-size: 17px;
+  margin: 20px 0;
+}
+.arena strong {
+  font-weight: 600;
+}
+.total strong {
+  font-size: 24px;
+}
+.arena .action {
+  width: 100%;
+  padding: 16px;
+  border-radius: 15px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.arena .action:hover {
+  filter: brightness(1.15);
+}
+.sight {
+  --lens: min(56vw, 360px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.85;
+  border-radius: 15px;
+  background: #110e24 url(/eclipse.webp) center top/100% 240%;
+  perspective: var(--lens);
+}
+.world,
+.world div {
+  position: absolute;
+  transform-style: preserve-3d;
+  left: 50%;
+  top: 50%;
+  background-image: url(/eclipse.webp);
+  background-size: 100% 100%;
+}
+.world .screen {
+  width: 1140px;
+  height: 340px;
+  margin: -340px -570px;
+  background-size: 100% 187%;
+}
+.world .ground {
+  width: 1140px;
+  height: 1000px;
+  margin: -500px -570px;
+  transform: translateZ(500px) rotateX(90deg);
+  background-size: 100% 305%;
+  background-position: center 79%;
+}
+.world .stands {
+  width: 1800px;
+  height: 440px;
+  margin: -440px -900px;
+  background-size: 340% 150%;
+  background-position: left 48%;
+}
+.world .runway {
+  width: 27px;
+  height: 185px;
+  margin: -92px -13px;
+  transform: translate3d(0, -5px, 92px) rotateX(90deg);
+  background: linear-gradient(#ff9b68, #bd0da3);
+  border: 2px solid #fff4b5;
+  box-shadow: 0 0 18px #ff29a4;
+}
+.sight button,
+.sight span {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+}
+.sight button + button {
+  left: auto;
+  right: 8px;
+}
+.sight span {
+  top: auto;
+  bottom: 0;
+  font-size: 12px;
+  background: #0d0d1fcc;
+  padding: 5px 10px;
+  border-radius: 12px;
+}
+@media (max-width: 960px) {
+  .arena header {
+    height: 65px;
+  }
+  .arena nav a:first-child,
+  .instruction svg,
+  .instruction span {
+    display: none;
+  }
+  .arena footer {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .arena .tiers {
+    width: 100%;
+  }
+  .arena .tiers button {
+    gap: 6px;
+  }
+  .arena .brand {
+    font-size: 19px;
+  }
+  .arena .concert div {
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .arena header {
+    height: 98px;
+    align-items: flex-start;
+    padding-top: 10px;
+  }
+  .arena nav a:first-child {
+    display: block;
+    font-size: 12px;
+  }
+  .arena nav {
+    gap: 12px;
+  }
+  .arena nav span,
+  .arena .tools button:not(:first-child) {
+    display: none;
+  }
+  .arena nav a:last-child {
+    padding: 6px;
+  }
+  .arena ol {
+    bottom: 12px;
+    font-size: 12px;
+  }
+  .arena li b {
+    height: 22px;
+    width: 22px;
+  }
+  .arena li + li:before {
+    margin: 0 3px 0 12px;
+  }
+  .arena .concert {
+    top: 16px;
+  }
+  .arena .concert div {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+  .arena .concert h1 {
+    font-size: clamp(24px, 7.6vw, 34px);
+    margin: 6px 0;
+  }
+  .arena .tools {
+    top: 14px;
+  }
+  .arena .tools button {
+    padding: 8px;
+  }
+  .panorama {
+    background-size: 166% 80%;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(transparent 20%, black 38%);
+  }
+  .arena .pin {
+    padding: 9px 8px;
+    font-size: 11px;
+    gap: 5px;
+    max-width: 26%;
+    justify-content: center;
+  }
+  .arena .pin svg {
+    display: none;
+  }
+  .arena .pin i {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+  }
+  .arena .pin:nth-of-type(-n + 2) {
+    margin-top: 9%;
+    margin-left: 3%;
+  }
+  .arena .pin:nth-of-type(2) {
+    margin-left: -3%;
+  }
+  .arena .pin:before {
+    height: 14px;
+  }
+  .arena .pin:after {
+    margin-top: 12px;
+  }
+  .arena .tiers {
+    gap: 5px;
+  }
+  .arena .tiers button {
+    flex-direction: column;
+    text-align: center;
+    font-size: 11px;
+    padding: 8px 0;
+    border-radius: 10px;
+  }
+  .arena .tiers svg {
+    font-size: 19px;
+  }
+  .tiers strong {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .arena .instruction {
+    font-size: 16px;
+  }
+  .arena footer {
+    padding: 10px 7px;
+    gap: 8px;
+  }
+  .arena article h1 {
+    font-size: 24px;
+  }
+  .rows > div {
+    width: 100%;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1080px) {
+  .arena .tools button:not(:first-child) {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .arena .pin:nth-of-type(5) {
+    margin-top: 34px;
+  }
+}
+.world .screen,
+.world .stands {
+  mask-image: linear-gradient(transparent, black 30%);
+}
+.venue {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #632473,
+    #1e1044 48%,
+    #060817 85%
+  );
+  touch-action: none;
+  cursor: grab;
+}
+.venue:active {
+  cursor: grabbing;
+}
+.arena .from-seat {
+  position: relative;
+  aspect-ratio: 1.65;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.arena .orbit {
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  background: #070617d9;
+  border: 1px solid #ffffff42;
+  white-space: nowrap;
+  border-radius: 30px;
+  font-size: 13px;
+  gap: 8px;
+}
+.arena .orbit button {
+  padding: 12px;
+  font-size: 16px;
+}
+.arena .orbit button:hover {
+  color: #ff59a3;
+}
+.arena .overview:has(.venue) .pin {
+  margin: 0;
+}
+.arena .process:has(.from-seat) article {
+  width: min(100%, 900px);
+}
+.arena .process:has(.from-seat) .from-seat {
+  height: clamp(300px, 47svh, 580px);
+  aspect-ratio: auto;
+}
+@media (max-width: 720px) {
+  .arena .overview .venue {
+    top: 10%;
+    height: 90%;
+  }
+}
+@media (max-width: 720px) {
+  .arena .overview:has(.venue) .pin:after,
+  .arena .overview:has(.venue) .pin:before {
+    display: none;
+  }
+  .arena .overview:has(.venue) .pin {
+    font-size: clamp(9px, 2.7vw, 12px);
+    padding: 9px 6px;
+  }
+}
+.arena .orbit .show-toggle {
+  border-right: 1px solid #ffffff36;
+  color: #ff75ad;
+  padding-left: 17px;
+}
+.arena .orbit {
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 30px #04031388;
+}
+.venue {
+  background: radial-gradient(
+    ellipse at 50% 39%,
+    #3e235b,
+    #110b29 52%,
+    #050711 80%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arena article {
+    animation: arrive 0.32s ease-out;
+  }
+  .arena .rows > div {
+    animation: arrive 0.38s ease-out backwards;
+  }
+  .arena .rows > div:nth-child(n + 3) {
+    animation-delay: 0.055s;
+  }
+  .arena .rows > div:nth-child(n + 6) {
+    animation-delay: 0.1s;
+  }
+  .venue {
+    transition: opacity 0.36s ease;
+  }
+  .arena .action,
+  .arena .rows button {
+    transition:
+      transform 0.2s,
+      color 0.2s;
+  }
+  .arena .action:hover {
+    transform: translateY(-2px);
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.99);
+    }
+  }
+}
+.arena {
+  --pink: var(--hot);
+  background: #09090d;
+}
+.arena .active b,
+.arena .action {
+  background: var(--fire);
+  color: #130909;
+  box-shadow: 0 0 20px #cbff452e;
+}
+.arena small,
+.arena .concert svg,
+.arena .instruction svg,
+.arena .orbit .show-toggle,
+.arena a:hover,
+.arena .back:hover,
+.arena .orbit button:hover {
+  color: var(--hot);
+}
+.arena .wordmark {
+  gap: 7px;
+}
+.arena footer {
+  border-radius: 18px;
+  background: #121219;
+  gap: 1.6%;
+}
+.arena .tour-btn {
+  border: 1px solid #ffffff42;
+  padding: 12px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tour-btn:hover {
+  color: var(--hot);
+}
+.arena .instruction {
+  font-size: 16px;
+}
+.tour-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.tour-label svg {
+  color: var(--hot);
+}
+.touring .concert {
+  display: none;
+}
+.touring footer {
+  justify-content: space-between;
+  max-width: 900px;
+  width: 94%;
+}
+.tour-bar strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.tour-bar span {
+  display: block;
+  color: #b8b6c7;
+  margin-top: 4px;
+  font-size: 13px;
+}
+.fallback-note {
+  position: absolute;
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #09090dcd;
+  z-index: 2;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+.arena .pin {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.arena .tiers button {
+  min-height: 65px;
+}
+@media (max-width: 1180px) {
+  .arena .instruction {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .arena footer {
+    flex-direction: row;
+  }
+  .arena .tour-btn {
+    padding: 10px;
+  }
+  .arena .wordmark {
+    font-size: 19px;
+  }
+}
+@media (max-width: 720px) {
+  .arena .tour-label {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .arena footer {
+    flex-direction: column;
+  }
+  .arena .tour-btn {
+    min-height: 32px;
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+  .arena .tour-btn svg {
+    font-size: 15px;
+  }
+  .arena .pin {
+    font-size: 10px;
+    padding: 9px 6px;
+  }
+  .arena .tour-bar {
+    text-align: center;
+    padding: 14px;
+    gap: 12px;
+  }
+  .arena .tour-bar .cta {
+    width: 100%;
+  }
+  .arena.touring .overview .venue {
+    top: 0;
+    height: 100%;
+  }
+  .arena .wordmark {
+    font-size: 17px;
+  }
+  .arena .tools {
+    right: 3%;
+  }
+}
+
+@media (max-width: 720px) {
+  .arena footer {
+    gap: 8px;
+  }
+}
+/* Delay interaction until pins are placed on the real camera projection.
+   Without a WebGL canvas, use the poster coordinates immediately. */
+.arena .overview:has(.venue) .pin:not([data-projected]) {
+  visibility: hidden;
+}

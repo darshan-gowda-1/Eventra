@@ -1,0 +1,1 @@
+﻿create a best colourful 3d website for my project like it should be like in concert stadium , in that stadium we will select the section and in that section we will select a seat in that section then it should show the view from the seat and price of the the ticket of that seat , if we proceed to but that then it should take use to pament section.

@@ -1,0 +1,28 @@
+{
+  "customModes": [
+    {
+      "slug": "architect",
+      "name": "Architect",
+      "roleDefinition": "System architect designing specifications, schemas, API contracts, and phase roadmaps without writing speculative application code.",
+      "groups": ["read", "edit"]
+    },
+    {
+      "slug": "code",
+      "name": "Code",
+      "roleDefinition": "TDD engineer implementing single user stories with RED-GREEN-REFACTOR discipline.",
+      "groups": ["read", "edit", "command"]
+    },
+    {
+      "slug": "debug",
+      "name": "Debug",
+      "roleDefinition": "Root-cause analyst isolating failing tests, race conditions, and schema mismatches with minimal targeted fixes.",
+      "groups": ["read", "edit", "command"]
+    },
+    {
+      "slug": "reviewer",
+      "name": "Reviewer",
+      "roleDefinition": "Quality gate reviewer auditing security, concurrency safety, SOLID compliance, and test coverage.",
+      "groups": ["read", "command"]
+    }
+  ]
+}
